@@ -1,0 +1,45 @@
+﻿@* @{
+    ViewData["Title"] = "Home Page";
+}
+
+<h1>Welcome to Student Management System</h1>
+<h3>Name: @ViewBag.StudentName</h3>
+<h2> He is perceiving ECE in @ViewData["College"]</h2>
+<p>This is my first ASP.NET Core MVC application.</p> *@
+
+@* @model StudentManagement.Mvc.Models.Student *@
+@* 
+<h1>Student Details</h1>
+
+<p>Id: @Model.Id</p>
+<p>Name: @Model.Name</p>
+<p>Department: @Model.Department</p>
+<p>Year: @Model.Year</p> *@
+
+
+@model List<StudentManagement.Mvc.Models.Student>
+
+<h1>Student Management System</h1>
+
+<table class="table table-bordered">
+    <thead>
+        <tr>
+            <th>Id</th>
+            <th>Name</th>
+            <th>Department</th>
+            <th>Year</th>
+        </tr>
+    </thead>
+
+    <tbody>
+        @foreach (var student in Model)
+        {
+            <tr>
+                <td>@student.Id</td>
+                <td>@student.Name</td>
+                <td>@student.Department</td>
+                <td>@student.Year</td>
+            </tr>
+        }
+    </tbody>
+</table>
