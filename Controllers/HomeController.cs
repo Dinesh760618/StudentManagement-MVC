@@ -1,54 +1,108 @@
-using System.Diagnostics;
 using Microsoft.AspNetCore.Mvc;
 using StudentManagement.Mvc.Models;
-using StudentManagement.Mvc.Models;
+using Microsoft.EntityFrameworkCore;
+using StudentManagement.Mvc.Data;
 
 namespace StudentManagement.Mvc.Controllers;
 
 public class HomeController : Controller
 {
-    // public IActionResult Index()
-    // {
-    //     // ViewBag.studentName = "Dinesh";
-    //     ViewBag.StudentName = "Dinesh";
-    //     ViewBag.Department = "ECE";
-    //     ViewBag.Year = "Final Year";
-    //     ViewData["College"] = "Kiot";
-    //     return View();
-    // }
+    private readonly ApplicationDbContext _context;
 
-//     public IActionResult Index()
-// {
-//     var student = new Student
-//     {
-//         Id = 1,
-//         Name = "Dinesh",
-//         Department = "ECE",
-//         Year = "Final Year"
-//     };
+public HomeController(ApplicationDbContext context)
+{
+    _context = context;
+}
 
-//     return View(student);
-// }
-    public IActionResult Index()
+public async Task<IActionResult> Index()
+{
+    var students = await _context.Students.ToListAsync();
+
+    return View(students);
+}
+
+
+[HttpGet]
+public IActionResult Create()
+{
+    return View();
+}
+
+[HttpPost]
+[ValidateAntiForgeryToken]
+public async Task<IActionResult> Create(Student student)
+{
+    if (!ModelState.IsValid)
     {
-        List<Student> students = new List<Student>
-        {
-            new Student { Id = 1, Name = "Dinesh", Department = "ECE", Year = "Final Year" },
-            new Student { Id = 2, Name = "Pradeepa", Department = "CSE", Year = "Final Year" },
-            new Student { Id = 3, Name = "Arun", Department = "IT", Year = "Third Year" }
-        };
-
-        return View(students);
+        return View(student);
     }
 
-    public IActionResult Privacy()
+    _context.Students.Add(student);
+    await _context.SaveChangesAsync();
+
+    return RedirectToAction("Index");
+}
+
+[HttpGet]
+public async Task<IActionResult> Edit(int id)
+{
+    var student = await _context.Students.FindAsync(id);
+
+    if (student == null)
     {
-        return View();
+        return NotFound();
     }
 
-    [ResponseCache(Duration = 0, Location = ResponseCacheLocation.None, NoStore = true)]
-    public IActionResult Error()
+    return View(student);
+}
+
+[HttpPost]
+[ValidateAntiForgeryToken]
+public async Task<IActionResult> Edit(int id, Student student)
+{
+    if (id != student.Id)
     {
-        return View(new ErrorViewModel { RequestId = Activity.Current?.Id ?? HttpContext.TraceIdentifier });
+        return NotFound();
     }
+
+    if (!ModelState.IsValid)
+    {
+        return View(student);
+    }
+
+    _context.Students.Update(student);
+    await _context.SaveChangesAsync();
+
+    return RedirectToAction("Index");
+}
+
+[HttpGet]
+public async Task<IActionResult> Delete(int id)
+{
+    var student = await _context.Students.FindAsync(id);
+
+    if (student == null)
+    {
+        return NotFound();
+    }
+
+    return View(student);
+}
+
+[HttpPost, ActionName("Delete")]
+[ValidateAntiForgeryToken]
+public async Task<IActionResult> DeleteConfirmed(int id)
+{
+    var student = await _context.Students.FindAsync(id);
+
+    if (student == null)
+    {
+        return NotFound();
+    }
+
+    _context.Students.Remove(student);
+    await _context.SaveChangesAsync();
+
+    return RedirectToAction("Index");
+}
 }

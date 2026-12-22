@@ -20,7 +20,11 @@
 @model List<StudentManagement.Mvc.Models.Student>
 
 <h1>Student Management System</h1>
-
+<a asp-controller="Home"
+   asp-action="Create"
+   class="btn btn-primary mb-3">
+    Add Student
+</a>
 <table class="table table-bordered">
     <thead>
         <tr>
@@ -39,6 +43,21 @@
                 <td>@student.Name</td>
                 <td>@student.Department</td>
                 <td>@student.Year</td>
+                <td>
+                    <a asp-controller="Home"
+   asp-action="Edit"
+   asp-route-id="@student.Id"
+   class="btn btn-warning btn-sm">
+    Edit
+</a>
+                </td>
+                <td>
+                    <a asp-action="Delete"
+                    asp-route-id="@student.Id"
+                    class="btn btn-danger btn-sm">
+                     Delete
+                    </a>
+                </td>
             </tr>
         }
     </tbody>
